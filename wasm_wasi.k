@@ -10,7 +10,7 @@ fn leb(data: const u8[:], at: i64&) -> i64 {
     for i in 5 {
         if at >= data.len { return -1; }
         let b = data[at]; at += 1;
-        if i == 4 && b > 15 { return -1; }
+        if i == 4 && b > 15 { break; }
         n |= ((b as i64) & 127) << (i * 7);
         if b < 128 { return n; }
     }

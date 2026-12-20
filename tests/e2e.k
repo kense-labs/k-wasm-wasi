@@ -18,5 +18,7 @@ fn main() {
     let rc = wasm_wasi::open_directory(module, root, "data", budget, listing, offset);
     assert(wasm_wasi::wasi_diagnostic(rc) == "budget exhausted" && listing[..] == old[..]);
     module.pop(); budget = 1; assert(wasm_wasi::open_directory(module, root, "data", budget, listing, offset) == 1 && offset == 25);
+    let ovf: u8[14] = [0, 97, 115, 109, 1, 0, 0, 0, 1, 128, 128, 128, 128, 16];
+    assert(wasm_wasi::open_directory(ovf[..], root, "data", budget, listing, offset) == 1);
     print("E2E OK");
 }

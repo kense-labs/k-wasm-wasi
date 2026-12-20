@@ -1,6 +1,6 @@
 package {
     name = "wasm_wasi"
-    version = "0.2.0"
+    version = "0.2.1"
     license = "MIT"
     edition = "2026"
     description = "K1041 K 系统接口适配 (系统互操作 / 可移植运行时)"
